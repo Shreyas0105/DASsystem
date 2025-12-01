@@ -7,7 +7,7 @@ const SOSListener = () => {
     const socketRef = useRef(null);
 
     useEffect(() => {
-        socketRef.current = io('/', { transports: ['websocket', 'polling'] });
+        socketRef.current = io(import.meta.env.VITE_API_URL || '/', { transports: ['websocket', 'polling'] });
 
         socketRef.current.on('alert:sos', () => {
             console.log('🚨 SOS Signal Received!');

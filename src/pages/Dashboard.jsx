@@ -54,7 +54,7 @@ const Dashboard = () => {
   const [audioEnabled, setAudioEnabled] = useState(false);
 
   useEffect(() => {
-    socketRef.current = io('/', { transports: ['websocket', 'polling'] });
+    socketRef.current = io(import.meta.env.VITE_API_URL || '/', { transports: ['websocket', 'polling'] });
 
     socketRef.current.on('alert:new', (alert) => {
       setCurrentAlert(alert);
